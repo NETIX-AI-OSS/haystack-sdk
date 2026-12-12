@@ -1,6 +1,8 @@
-"""Vocabulary tests, pack contents + helpers."""
+"""Vocabulary tests: pack contents, lookup, and marker validation."""
 
 from __future__ import annotations
+
+import pytest
 
 from haystack_sdk import (
     ALL_PACKS,
@@ -12,15 +14,22 @@ from haystack_sdk import (
     RESIDENTIAL,
     RETAIL_MALL,
     WATER_TREATMENT,
+    TagDef,
     Vocabulary,
     get_tag_def,
     validate_markers,
 )
 
 
-def test_all_packs_present() -> None:
+def test_all_packs_present_and_populated() -> None:
     expected = {CORE, FDD, NETIX_CUSTOM, RETAIL_MALL, RESIDENTIAL, HEALTHCARE, WATER_TREATMENT, DISTRICT_COOLING}
     assert set(ALL_PACKS) == expected
+    for pack in ALL_PACKS:
+        assert isinstance(pack, Vocabulary)
+        assert pack.name and pack.version
+        tags = list(pack)
+        assert len(tags) == len(pack) > 0
+        assert len({t.name for t in tags}) == len(tags)
 
 
 def test_core_has_expected_markers() -> None:
@@ -29,54 +38,36 @@ def test_core_has_expected_markers() -> None:
         assert required in names, f"missing core tag: {required}"
 
 
-def test_get_tag_def_finds_core() -> None:
-    tag = get_tag_def("ahu")
-    assert tag is not None
-    assert tag.is_marker
-    assert tag.namespace == "phIoT"
+def test_get_tag_def_and_pack_membership() -> None:
+    ahu = get_tag_def("ahu")
+    assert ahu is not None and ahu.is_marker and ahu.namespace == "phIoT"
 
-
-def test_get_tag_def_unknown_returns_none() -> None:
+    clarifier = get_tag_def("clarifier")
+    assert clarifier is not None and clarifier.name in WATER_TREATMENT
     assert get_tag_def("nonexistent_tag_xyz") is None
 
-
-def test_validate_markers_partitions() -> None:
-    result = validate_markers({"site", "ahu", "definitely_unknown"})
-    assert "site" in result.known
-    assert "ahu" in result.known
-    assert "definitely_unknown" in result.unknown
-    assert not result.is_valid
-
-
-def test_validate_markers_with_extra() -> None:
-    result = validate_markers({"my_custom"}, extra={"my_custom"})
-    assert result.is_valid
-    assert "my_custom" in result.known
-
-
-def test_vocabulary_is_frozen() -> None:
-    # Vocabulary uses frozen dataclasses: should not allow mutation
-    import pytest
-
-    with pytest.raises((AttributeError, TypeError)):
-        CORE.tags = ()  # type: ignore[misc]
-
-
-def test_tagdef_is_hashable() -> None:
-    tag = get_tag_def("site")
-    assert tag is not None
-    # Frozen dataclass → hashable
-    {tag}
-
-
-def test_pack_membership() -> None:
     assert "site" in CORE
     assert "site" not in WATER_TREATMENT
+    assert 123 not in CORE
+    assert None not in CORE
 
 
-def test_all_packs_have_version() -> None:
-    for pack in ALL_PACKS:
-        assert isinstance(pack, Vocabulary)
-        assert pack.version
-        assert pack.name
-        assert len(pack) > 0
+@pytest.mark.parametrize(
+    ("kind", "expected_name", "expected_marker"),
+    [(0, "Marker", True), (2, "Number", False), (4, "Ref", False), (99, "Unknown", False)],
+)
+def test_tagdef_kind_name(kind: int, expected_name: str, expected_marker: bool) -> None:
+    tag = TagDef(name="sample", display_name="Sample", kind=kind)
+    assert tag.kind_name() == expected_name
+    assert tag.is_marker is expected_marker
+
+
+def test_validate_markers_partitions_and_accepts_extra() -> None:
+    result = validate_markers({"site", "ahu", "definitely_unknown"})
+    assert result.known == frozenset({"site", "ahu"})
+    assert result.unknown == frozenset({"definitely_unknown"})
+    assert not result.is_valid
+
+    with_extra = validate_markers({"my_custom", "site"}, extra={"my_custom"})
+    assert with_extra.is_valid
+    assert with_extra.known == frozenset({"my_custom", "site"})

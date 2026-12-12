@@ -1,4 +1,4 @@
-"""Ref parsing tests."""
+"""Ref parsing, validation, normalization, and encoding tests."""
 
 from __future__ import annotations
 
@@ -7,55 +7,51 @@ import pytest
 from haystack_sdk import Ref, is_ref, normalize_ref, parse_ref
 
 
-def test_parse_at_form() -> None:
-    ref = parse_ref("@abc")
-    assert ref == Ref(id="abc")
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("@abc", Ref(id="abc")),
+        ("  @abc  ", Ref(id="abc")),
+        ("@abc Pump-1", Ref(id="abc", dis="Pump-1")),
+        ('@abc "Pump 1"', Ref(id="abc", dis="Pump 1")),
+        ("r:abc", Ref(id="abc")),
+        ("r:abc Pump 1", Ref(id="abc", dis="Pump 1")),
+    ],
+)
+def test_parse_ref_formats(raw: str, expected: Ref) -> None:
+    assert parse_ref(raw) == expected
 
 
-def test_parse_with_dis() -> None:
-    ref = parse_ref("@abc Pump-1")
-    assert ref == Ref(id="abc", dis="Pump-1")
-
-
-def test_parse_quoted_dis() -> None:
-    ref = parse_ref('@abc "Pump 1"')
-    assert ref == Ref(id="abc", dis="Pump 1")
-
-
-def test_parse_typed_json() -> None:
-    ref = parse_ref("r:abc")
-    assert ref == Ref(id="abc")
-
-
-def test_invalid_raises() -> None:
+@pytest.mark.parametrize("raw", ["not-a-ref", "", "@", "r:", "@bad!id"])
+def test_parse_ref_invalid_raises(raw: str) -> None:
     with pytest.raises(ValueError):
-        parse_ref("not-a-ref")
+        parse_ref(raw)
 
 
-def test_invalid_id_chars_raise() -> None:
+@pytest.mark.parametrize("bad_id", ["", "bad chars!"])
+def test_ref_invalid_id_raises(bad_id: str) -> None:
     with pytest.raises(ValueError):
-        Ref(id="bad chars!")
+        Ref(id=bad_id)
 
 
-def test_is_ref() -> None:
-    assert is_ref("@abc")
-    assert is_ref("r:abc")
-    assert not is_ref("plain")
-    assert not is_ref(42)
-    assert not is_ref(None)
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [("@abc", True), ("r:abc", True), ("plain", False), (42, False), (None, False)],
+)
+def test_is_ref(value: object, expected: bool) -> None:
+    assert is_ref(value) is expected
 
 
-def test_normalize_ref() -> None:
+def test_normalize_and_wire_encodings() -> None:
     assert normalize_ref("@abc") == "r:abc"
     assert normalize_ref("r:abc") == "r:abc"
     assert normalize_ref("@abc Pump") == "r:abc Pump"
 
-
-def test_zinc_encoding() -> None:
-    assert Ref("abc").to_zinc() == "@abc"
-    assert Ref("abc", "Pump").to_zinc() == '@abc "Pump"'
-
-
-def test_trio_encoding_strips_dis() -> None:
+    bare = Ref("abc")
+    labeled = Ref("abc", "Pump")
+    assert bare.to_zinc() == "@abc"
+    assert labeled.to_zinc() == '@abc "Pump"'
+    assert bare.to_json() == "r:abc"
+    assert labeled.to_json() == "r:abc Pump"
     # Trio refs are bare; dis comes from a separate `dis` line.
-    assert Ref("abc", "Pump").to_trio() == "@abc"
+    assert labeled.to_trio() == "@abc"

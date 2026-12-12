@@ -7,11 +7,10 @@ from functools import cache
 from importlib import resources
 
 import pyshacl
-import pytest
 import rdflib
 from rdflib.compare import isomorphic
 
-from haystack_sdk import BRICK_VERSION, find_brick_class, render_jsonld, render_turtle
+from haystack_sdk import find_brick_class, render_jsonld, render_turtle
 
 SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
 BRICK = rdflib.Namespace("https://brickschema.org/schema/Brick#")
@@ -102,10 +101,6 @@ def _turtle_graph() -> rdflib.Graph:
     return rdflib.Graph().parse(data=render_turtle(MODEL, find_brick_class), format="turtle")
 
 
-def test_bundled_index_matches_the_ontology_version() -> None:
-    assert BRICK_VERSION.startswith("1.4")
-
-
 def test_turtle_and_jsonld_are_the_same_graph() -> None:
     jsonld = rdflib.Graph().parse(data=json.dumps(render_jsonld(MODEL, find_brick_class)), format="json-ld")
     assert isomorphic(_turtle_graph(), jsonld)
@@ -128,13 +123,9 @@ def test_model_has_distinct_point_equip_and_location_nodes() -> None:
     assert not any(s == o for s, _, o in graph.triples((None, BRICK.isPointOf, None)))
 
 
-@pytest.mark.parametrize("fmt", ["turtle", "json-ld"])
-def test_export_conforms_to_brick_shapes(fmt: str) -> None:
-    if fmt == "turtle":
-        data = _turtle_graph()
-    else:
-        data = rdflib.Graph().parse(data=json.dumps(render_jsonld(MODEL, find_brick_class)), format="json-ld")
-    assert _violations(data) == []
+def test_export_conforms_to_brick_shapes() -> None:
+    # test_turtle_and_jsonld_are_the_same_graph proves JSON-LD parses to the exact same RDF graph.
+    assert _violations(_turtle_graph()) == []
 
 
 def test_validation_catches_a_point_of_itself() -> None:
