@@ -17,7 +17,7 @@ The SDK is **framework-agnostic**, no Django, no DRF, no I/O dependencies. Servi
 ```toml
 # pyproject.toml
 [tool.uv.sources]
-haystack-sdk = { git = "ssh://git@github.com/NETIX-AI-OSS/haystack-sdk.git", tag = "v1.0" }
+haystack-sdk = { git = "ssh://git@github.com/NETIX-AI-OSS/haystack-sdk.git", tag = "v1.1.0" }
 ```
 
 For local development:
@@ -44,8 +44,8 @@ ast = parse_filter("equip and ahu")
 matches = [r for r in grid["rows"] if ast.evaluate(r)]
 
 # Vocabulary lookup
-ahu_def = get_tag_def("ahu")              # TagDef(name="ahu", kind="Marker", ...)
-validate_markers({"site", "ahu", "fooo"}) # → {"unknown": {"fooo"}, ...}
+ahu_def = get_tag_def("ahu")              # TagDef(name="ahu", kind=0, ...); kind_name() is "Marker"
+validate_markers({"site", "ahu", "fooo"}) # → ValidationResult(unknown={"fooo"}, ...)
 ```
 
 ## Brick export
@@ -65,7 +65,7 @@ so pass the referenced entities too when the model must be closed.
 
 `find_brick_class` scores 1.0 for an exact marker match or for the single most specific mapping whose markers are all
 present, so `his`, `cur`, `writable` and inherited equipment markers do not block a match; a point only ever resolves
-to a point class. `brick/data/brick_classes.json` indexes the bundled Brick ontology (`BRICK_VERSION`); regenerate it
+to a point class. `haystack_sdk/brick/data/brick_classes.json` indexes the bundled Brick ontology (`BRICK_VERSION`); regenerate it
 with `python scripts/generate_brick_classes.py path/to/Brick.ttl`.
 
 ## Vocabulary
@@ -74,8 +74,8 @@ Core Haystack 4 vocabulary plus NETIX domain extension packs:
 
 | Pack | Domain |
 |---|---|
-| `CORE` | Haystack 4 core tags (96 markers/kinds). |
-| `FDD` | Fault detection & diagnostics, `equipType`, `faultType`, ...  |
+| `CORE` | Haystack 4 core tags (84 markers/kinds). |
+| `FDD` | Fault detection & diagnostics, `equipType`, `fddTagName`, `runHours`. |
 | `NETIX_CUSTOM` | NETIX-specific custom tags. |
 | `RETAIL_MALL` | Retail / mall building markers. |
 | `RESIDENTIAL` | Smart residential markers. |
