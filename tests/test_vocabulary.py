@@ -52,6 +52,14 @@ def test_get_tag_def_and_pack_membership() -> None:
     assert None not in CORE
 
 
+def test_supertypes_are_kept_and_resolve() -> None:
+    room = get_tag_def("negPressureRoom")
+    assert room is not None and room.supertype == "isolationRoom"
+
+    unresolved = {t.name: t.supertype for p in ALL_PACKS for t in p if t.supertype and get_tag_def(t.supertype) is None}
+    assert unresolved == {}
+
+
 @pytest.mark.parametrize(
     ("kind", "expected_name", "expected_marker"),
     [(0, "Marker", True), (2, "Number", False), (4, "Ref", False), (99, "Unknown", False)],

@@ -15,6 +15,7 @@ WATER_TREATMENT_PLANT = TagDef(
     kind=0,
     namespace="netix",
     doc="Site is a water treatment or wastewater treatment facility",
+    supertype="site",
 )
 TREATMENT_BASIN = TagDef(
     name="treatmentBasin",
@@ -22,6 +23,7 @@ TREATMENT_BASIN = TagDef(
     kind=0,
     namespace="netix",
     doc="Sedimentation or primary filtration basin",
+    supertype="equip",
 )
 CLARIFIER = TagDef(
     name="clarifier",
@@ -29,6 +31,7 @@ CLARIFIER = TagDef(
     kind=0,
     namespace="netix",
     doc="Clarification vessel for coagulation and flocculation",
+    supertype="equip",
 )
 AERATION_TANK = TagDef(
     name="aerationTank",
@@ -36,6 +39,7 @@ AERATION_TANK = TagDef(
     kind=0,
     namespace="netix",
     doc="Aeration tank or bioreactor for biological treatment",
+    supertype="equip",
 )
 UV_STERILIZER = TagDef(
     name="uvSterilizer",
@@ -43,6 +47,7 @@ UV_STERILIZER = TagDef(
     kind=0,
     namespace="netix",
     doc="UV sterilization unit for disinfection",
+    supertype="equip",
 )
 MEMBRANE_FILTER = TagDef(
     name="membraneFilter",
@@ -50,6 +55,7 @@ MEMBRANE_FILTER = TagDef(
     kind=0,
     namespace="netix",
     doc="Reverse osmosis or ultrafiltration membrane module",
+    supertype="equip",
 )
 CHEMICAL_DOSING_UNIT = TagDef(
     name="chemicalDosingUnit",
@@ -57,6 +63,7 @@ CHEMICAL_DOSING_UNIT = TagDef(
     kind=0,
     namespace="netix",
     doc="Chemical dosing system for chlorination, pH correction, or coagulant addition",
+    supertype="equip",
 )
 WATER_QUALITY_SENSOR = TagDef(
     name="waterQualitySensor",
@@ -64,6 +71,7 @@ WATER_QUALITY_SENSOR = TagDef(
     kind=0,
     namespace="netix",
     doc="Inline multi-parameter water quality sensor (turbidity, pH, chlorine, conductivity)",
+    supertype="equip",
 )
 
 PACK = Vocabulary(
