@@ -19,7 +19,7 @@ jobs:
       - name: Set up Python
         run: uv python install 3.14
       - name: Install deps
-        run: uv sync --extra dev
+        run: uv sync --locked --extra dev
       - name: Tests
         run: uv run pytest tests/
       - name: Build wheel + sdist
