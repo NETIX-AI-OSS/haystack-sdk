@@ -16,8 +16,6 @@ from haystack_sdk.renderers._brick_graph import (
     compact,
     expand,
 )
-from haystack_sdk.renderers._brick_graph import markers_of as _markers
-from haystack_sdk.renderers._brick_graph import strip_id as _strip_id
 
 __all__ = [
     "BRICK_CLASS_TAG",
@@ -25,8 +23,6 @@ __all__ = [
     "ENTITY_PREFIX",
     "NETIX_PREFIX",
     "ResolveBrickClass",
-    "_markers",
-    "_strip_id",
     "render_turtle",
 ]
 
