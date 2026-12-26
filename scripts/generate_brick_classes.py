@@ -47,16 +47,13 @@ def build(ontology: Path) -> dict[str, object]:
     ontologies = (o for o in graph.subjects(RDF.type, OWL.Ontology) if str(o).endswith("/Brick"))
     version = str(next((graph.value(o, OWL.versionInfo) for o in ontologies), "") or "")
     classes: dict[str, str] = {}
-    deprecated: list[str] = []
     for cls in sorted(set(graph.subjects(RDF.type, OWL.Class))):
         if not isinstance(cls, rdflib.URIRef) or not str(cls).startswith(str(BRICK)):
             continue
         local = str(cls)[len(str(BRICK)) :]
         lineage = _ancestors(graph, cls) | {cls}
         classes[local] = next((kind for kind, root in KIND_ROOTS if root in lineage), "other")
-        if graph.value(cls, OWL.deprecated) is not None:
-            deprecated.append(local)
-    return {"version": version, "classes": classes, "deprecated": deprecated}
+    return {"version": version, "classes": classes}
 
 
 def main() -> int:
