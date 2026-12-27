@@ -10,7 +10,12 @@ from __future__ import annotations
 from haystack_sdk.vocabulary._base import TagDef, Vocabulary
 
 HOSPITAL = TagDef(
-    name="hospital", display_name="Hospital", kind=0, namespace="netix", doc="Site is a hospital or healthcare facility"
+    name="hospital",
+    display_name="Hospital",
+    kind=0,
+    namespace="netix",
+    doc="Site is a hospital or healthcare facility",
+    supertype="site",
 )
 ICU_ROOM = TagDef(
     name="icuRoom",
@@ -18,6 +23,7 @@ ICU_ROOM = TagDef(
     kind=0,
     namespace="netix",
     doc="Space is an Intensive Care Unit room, critical HVAC and monitoring requirements",
+    supertype="space",
 )
 ISOLATION_ROOM = TagDef(
     name="isolationRoom",
@@ -25,6 +31,7 @@ ISOLATION_ROOM = TagDef(
     kind=0,
     namespace="netix",
     doc="Space is a clinical isolation room (positive or negative pressure controlled)",
+    supertype="space",
 )
 NEG_PRESSURE_ROOM = TagDef(
     name="negPressureRoom",
@@ -32,6 +39,7 @@ NEG_PRESSURE_ROOM = TagDef(
     kind=0,
     namespace="netix",
     doc="Negative pressure isolation room for airborne infection control (e.g. TB, COVID)",
+    supertype="isolationRoom",
 )
 POS_PRESSURE_ROOM = TagDef(
     name="posPressureRoom",
@@ -39,6 +47,7 @@ POS_PRESSURE_ROOM = TagDef(
     kind=0,
     namespace="netix",
     doc="Positive pressure protective environment room for immunocompromised patients",
+    supertype="isolationRoom",
 )
 STERILE_ZONE = TagDef(
     name="sterileZone",
@@ -46,6 +55,7 @@ STERILE_ZONE = TagDef(
     kind=0,
     namespace="netix",
     doc="Sterile processing zone or clean room, HVAC pressure, filtration, and humidity are critical",
+    supertype="space",
 )
 PHARMACY_COLD_ROOM = TagDef(
     name="pharmacyColdRoom",
@@ -53,6 +63,7 @@ PHARMACY_COLD_ROOM = TagDef(
     kind=0,
     namespace="netix",
     doc="Pharmacy refrigerated storage space, temperature and humidity alarming required",
+    supertype="space",
 )
 LAB_ROOM = TagDef(
     name="labRoom",
@@ -60,6 +71,7 @@ LAB_ROOM = TagDef(
     kind=0,
     namespace="netix",
     doc="Medical or research laboratory space, fume extraction and pressure differential requirements",
+    supertype="space",
 )
 
 PACK = Vocabulary(

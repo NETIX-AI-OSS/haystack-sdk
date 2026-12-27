@@ -15,6 +15,7 @@ FAHU = TagDef(
     kind=0,
     namespace="netix",
     doc="Equipment is a fresh/outdoor air handling unit (FAHU); subtype of ahu",
+    supertype="ahu",
 )
 OAHU = TagDef(
     name="oahu",
@@ -22,6 +23,7 @@ OAHU = TagDef(
     kind=0,
     namespace="netix",
     doc="Equipment is an outdoor air handling unit (OAHU); subtype of ahu",
+    supertype="ahu",
 )
 IAQ_SENSOR = TagDef(
     name="iaqSensor",
@@ -29,6 +31,7 @@ IAQ_SENSOR = TagDef(
     kind=0,
     namespace="netix",
     doc="Equipment is an indoor air quality (IAQ) multi-sensor device",
+    supertype="equip",
 )
 CHW_PUMP = TagDef(
     name="chwPump",
@@ -36,6 +39,7 @@ CHW_PUMP = TagDef(
     kind=0,
     namespace="netix",
     doc="Equipment is a chilled water circulating pump",
+    supertype="pump",
 )
 LIFT = TagDef(
     name="lift",
@@ -43,6 +47,7 @@ LIFT = TagDef(
     kind=0,
     namespace="netix",
     doc="Equipment is a passenger or service lift",
+    supertype="equip",
 )
 PM2P5 = TagDef(
     name="pm2p5",

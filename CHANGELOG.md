@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- `TagDef.supertype` is now set for the 42 vocabulary tags whose JSON source names a parent tag. It was always `None`,
+  because the generator read a key the sources do not use.
+- `scripts/generate_vocabulary.py` now stops with the real error when `ruff` is missing or fails. Before, `--check`
+  wrongly reported the vocabulary modules as out of sync.
+
 ## v1.1.0: 2026-10-15
 
 ### Fixed

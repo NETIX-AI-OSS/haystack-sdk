@@ -10,7 +10,12 @@ from __future__ import annotations
 from haystack_sdk.vocabulary._base import TagDef, Vocabulary
 
 RETAIL_MALL = TagDef(
-    name="retailMall", display_name="Retail Mall", kind=0, namespace="netix", doc="Site is a retail shopping mall"
+    name="retailMall",
+    display_name="Retail Mall",
+    kind=0,
+    namespace="netix",
+    doc="Site is a retail shopping mall",
+    supertype="site",
 )
 TENANT_UNIT = TagDef(
     name="tenantUnit",
@@ -18,6 +23,7 @@ TENANT_UNIT = TagDef(
     kind=0,
     namespace="netix",
     doc="Space is a leasable retail unit within a mall",
+    supertype="space",
 )
 FASHION_TENANT = TagDef(
     name="fashionTenant",
@@ -25,6 +31,7 @@ FASHION_TENANT = TagDef(
     kind=0,
     namespace="netix",
     doc="Tenant operates a clothing or apparel store",
+    supertype="tenantUnit",
 )
 FOOTWEAR_TENANT = TagDef(
     name="footwearTenant",
@@ -32,6 +39,7 @@ FOOTWEAR_TENANT = TagDef(
     kind=0,
     namespace="netix",
     doc="Tenant operates a footwear or shoe store",
+    supertype="tenantUnit",
 )
 SPORTS_TENANT = TagDef(
     name="sportsTenant",
@@ -39,6 +47,7 @@ SPORTS_TENANT = TagDef(
     kind=0,
     namespace="netix",
     doc="Tenant operates a sports or activewear store",
+    supertype="tenantUnit",
 )
 F_AND_BTENANT = TagDef(
     name="fAndBTenant",
@@ -46,6 +55,7 @@ F_AND_BTENANT = TagDef(
     kind=0,
     namespace="netix",
     doc="Tenant operates a food and beverage outlet (restaurant, café, fast food)",
+    supertype="tenantUnit",
 )
 BEAUTY_TENANT = TagDef(
     name="beautyTenant",
@@ -53,6 +63,7 @@ BEAUTY_TENANT = TagDef(
     kind=0,
     namespace="netix",
     doc="Tenant operates a beauty, cosmetics, or personal care store",
+    supertype="tenantUnit",
 )
 ELECTRONICS_TENANT = TagDef(
     name="electronicsTenant",
@@ -60,6 +71,7 @@ ELECTRONICS_TENANT = TagDef(
     kind=0,
     namespace="netix",
     doc="Tenant operates an electronics or technology store",
+    supertype="tenantUnit",
 )
 SERVICES_TENANT = TagDef(
     name="servicesTenant",
@@ -67,6 +79,7 @@ SERVICES_TENANT = TagDef(
     kind=0,
     namespace="netix",
     doc="Tenant operates a service business: bank, telecom, salon, pharmacy, or similar",
+    supertype="tenantUnit",
 )
 KIDS_RETAIL_TENANT = TagDef(
     name="kidsRetailTenant",
@@ -74,6 +87,7 @@ KIDS_RETAIL_TENANT = TagDef(
     kind=0,
     namespace="netix",
     doc="Tenant operates a children's goods or clothing store",
+    supertype="tenantUnit",
 )
 JEWELRY_TENANT = TagDef(
     name="jewelryTenant",
@@ -81,6 +95,7 @@ JEWELRY_TENANT = TagDef(
     kind=0,
     namespace="netix",
     doc="Tenant operates a jewelry, watch, or fine accessories store",
+    supertype="tenantUnit",
 )
 HOME_LIVING_TENANT = TagDef(
     name="homeLivingTenant",
@@ -88,6 +103,7 @@ HOME_LIVING_TENANT = TagDef(
     kind=0,
     namespace="netix",
     doc="Tenant operates a home goods, kitchenware, or interior store",
+    supertype="tenantUnit",
 )
 TENANT_METER = TagDef(
     name="tenantMeter",
@@ -95,6 +111,7 @@ TENANT_METER = TagDef(
     kind=0,
     namespace="netix",
     doc="Electrical sub-meter scoped to a single tenant unit",
+    supertype="subMeter",
 )
 SWITCHBOARD = TagDef(
     name="switchboard",
@@ -102,6 +119,7 @@ SWITCHBOARD = TagDef(
     kind=0,
     namespace="netix",
     doc="Main electrical distribution switchboard (ВРУ/WRU in CIS convention); feeds one or more tenant zones",
+    supertype="equip",
 )
 TRANSFORMER_PANEL = TagDef(
     name="transformerPanel",
@@ -109,6 +127,7 @@ TRANSFORMER_PANEL = TagDef(
     kind=0,
     namespace="netix",
     doc="Transformer substation distribution panel (TP); feeds one or more switchboards",
+    supertype="equip",
 )
 
 PACK = Vocabulary(

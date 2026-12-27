@@ -15,6 +15,7 @@ DC_PLANT = TagDef(
     kind=0,
     namespace="netix",
     doc="Site is a district cooling production and distribution plant",
+    supertype="site",
 )
 ENERGY_TRANSFER_STATION = TagDef(
     name="energyTransferStation",
@@ -22,6 +23,7 @@ ENERGY_TRANSFER_STATION = TagDef(
     kind=0,
     namespace="netix",
     doc="Customer energy transfer station (ETS), hydraulic separation between primary distribution and secondary building loop",
+    supertype="equip",
 )
 CHW_FLOW_METER = TagDef(
     name="chwFlowMeter",
@@ -29,6 +31,7 @@ CHW_FLOW_METER = TagDef(
     kind=0,
     namespace="netix",
     doc="Chilled water BTU/flow meter for customer or zone energy metering",
+    supertype="subMeter",
 )
 PRIMARY_LOOP = TagDef(
     name="primaryLoop",
@@ -50,6 +53,7 @@ THERMAL_STORAGE = TagDef(
     kind=0,
     namespace="netix",
     doc="Thermal energy storage tank (chilled water accumulator or ice storage)",
+    supertype="equip",
 )
 PRESSURE_BREAK_STATION = TagDef(
     name="pressureBreakStation",
@@ -57,6 +61,7 @@ PRESSURE_BREAK_STATION = TagDef(
     kind=0,
     namespace="netix",
     doc="Pressure-breaking or pressure-sustaining station between loop pressure zones",
+    supertype="equip",
 )
 
 PACK = Vocabulary(

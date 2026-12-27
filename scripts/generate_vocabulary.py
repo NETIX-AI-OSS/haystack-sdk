@@ -64,7 +64,7 @@ def load_rows(path: Path) -> list[TagRow]:
                 kind=int(entry.get("kind", 0)),
                 namespace=entry.get("namespace", "phIoT"),
                 doc=entry.get("doc", ""),
-                supertype=entry.get("supertype"),
+                supertype=entry.get("supertype_name"),
                 unit_quantity=entry.get("unit_quantity"),
             )
         )
@@ -137,28 +137,20 @@ def render_module(json_stem: str, vocab_name: str, rows: list[TagRow]) -> str:
 
 def _ruff_format(text: str) -> str:
     """Pipe text through ``ruff check --fix`` and ``ruff format`` so generator output matches what CI expects."""
-    try:
-        fixed = subprocess.run(
-            ["ruff", "check", "--fix", "--exit-zero", "--stdin-filename", "generated.py", "-"],
-            input=text,
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout
-        formatted = subprocess.run(
-            ["ruff", "format", "--stdin-filename", "generated.py", "-"],
-            input=fixed,
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout
-        return formatted
-    except OSError:
-        # ruff not on PATH or subprocess error: return as-is.
-        return text
-    except subprocess.CalledProcessError:
-        # ruff exited non-zero: return as-is.
-        return text
+    fixed = subprocess.run(
+        ["ruff", "check", "--quiet", "--fix", "--exit-zero", "--stdin-filename", "generated.py", "-"],
+        input=text,
+        stdout=subprocess.PIPE,
+        text=True,
+        check=True,
+    ).stdout
+    return subprocess.run(
+        ["ruff", "format", "--stdin-filename", "generated.py", "-"],
+        input=fixed,
+        stdout=subprocess.PIPE,
+        text=True,
+        check=True,
+    ).stdout
 
 
 def main(check_only: bool = False) -> int:

@@ -25,6 +25,7 @@ SUB_METER = TagDef(
     kind=0,
     namespace="netix",
     doc="Equipment is an electrical sub-meter (extends meter)",
+    supertype="meter",
 )
 PROTOCOL = TagDef(
     name="protocol",

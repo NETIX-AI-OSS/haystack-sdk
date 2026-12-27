@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import json
+import subprocess
+from pathlib import Path
+
 import pytest
 
 from haystack_sdk import (
@@ -19,6 +23,7 @@ from haystack_sdk import (
     get_tag_def,
     validate_markers,
 )
+from scripts import generate_vocabulary
 
 
 def test_all_packs_present_and_populated() -> None:
@@ -50,6 +55,39 @@ def test_get_tag_def_and_pack_membership() -> None:
     assert "site" not in WATER_TREATMENT
     assert 123 not in CORE
     assert None not in CORE
+
+
+def test_supertypes_are_kept_and_resolve() -> None:
+    room = get_tag_def("negPressureRoom")
+    assert room is not None and room.supertype == "isolationRoom"
+
+    unresolved = {t.name: t.supertype for p in ALL_PACKS for t in p if t.supertype and get_tag_def(t.supertype) is None}
+    assert unresolved == {}
+
+
+def test_every_source_supertype_reaches_its_pack() -> None:
+    packs = {pack.name: pack for pack in ALL_PACKS}
+    assert {vocab_name for *_, vocab_name in generate_vocabulary.PACKS} == set(packs)
+    for json_stem, _, _, vocab_name in generate_vocabulary.PACKS:
+        source = json.loads((generate_vocabulary.DATA_DIR / f"{json_stem}.json").read_text())
+        expected = {row["name"]: row.get("supertype_name") for row in source}
+        assert {tag.name: tag.supertype for tag in packs[vocab_name]} == expected, vocab_name
+
+
+def test_generator_check_raises_when_ruff_is_missing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PATH", str(tmp_path))
+    with pytest.raises(FileNotFoundError, match="ruff"):
+        generate_vocabulary.main(check_only=True)
+
+
+def test_generator_check_raises_when_ruff_fails(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    ruff = tmp_path / "ruff"
+    ruff.write_text("#!/bin/sh\nexit 2\n")
+    ruff.chmod(0o755)
+    monkeypatch.setenv("PATH", str(tmp_path))
+    with pytest.raises(subprocess.CalledProcessError) as error:
+        generate_vocabulary.main(check_only=True)
+    assert error.value.returncode == 2
 
 
 @pytest.mark.parametrize(
