@@ -24,8 +24,6 @@ def encode_scalar_json(value: Any) -> Any:
     if isinstance(value, (int, float)):
         return f"n:{value}"
     if isinstance(value, str):
-        if value and len(value) >= 2 and value[1] == ":" and value[0] in "mnrstcxdu":
-            return value
         return value
     return str(value)
 
