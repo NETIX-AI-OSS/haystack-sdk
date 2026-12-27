@@ -9,7 +9,7 @@ permissions:
   contents: write
 jobs:
   release:
-    runs-on: build-only
+    runs-on: build-heavy
     permissions:
       contents: write
     steps:
