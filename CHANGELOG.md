@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- The minimum supported Python is 3.15 (was 3.14). Stay on the previous tag to keep using 3.14.
+
 ### Fixed
 
 - `TagDef.supertype` is now set for the 42 vocabulary tags whose JSON source names a parent tag. It was always `None`,

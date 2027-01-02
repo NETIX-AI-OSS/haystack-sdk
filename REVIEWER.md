@@ -48,7 +48,7 @@ change here alters what those services accept from users and what they export.
 
 ## Do not flag
 - The generated pack modules in `haystack_sdk/vocabulary/` (headed `AUTO-GENERATED`) and `brick_classes.json`.
-- `except TypeError, ValueError:` without parentheses: valid on Python 3.14.
+- `except TypeError, ValueError:` without parentheses: valid since Python 3.14.
 - The tokenizer skipping characters it does not recognise: existing lenient behaviour callers rely on.
 - `FilterAST.markers` and `refs`: a flat compatibility view kept for legacy callers.
 - `uv.lock` churn from Dependabot.
