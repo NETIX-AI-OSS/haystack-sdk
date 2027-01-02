@@ -2,7 +2,7 @@
 
 Usage: python scripts/generate_brick_classes.py path/to/Brick.ttl [--check]
 
-The brickschema package bundles the ontology, e.g. ``.venv/lib/python3.14/site-packages/brickschema/ontologies/1.4/Brick.ttl``.
+The brickschema package bundles the ontology, e.g. ``.venv/lib/python3.15/site-packages/brickschema/ontologies/1.4/Brick.ttl``.
 """
 
 from __future__ import annotations

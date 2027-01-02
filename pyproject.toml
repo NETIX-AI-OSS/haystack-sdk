@@ -4,7 +4,7 @@ version = "1.1.0"
 description = "Project Haystack 4 parser, renderer, vocabulary, and Brick mapping SDK for NETIX services"
 readme = "README.md"
 license = { text = "Apache-2.0" }
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 authors = [{ name = "NETIX AI" }]
 keywords = ["haystack", "brick", "iot", "semantic-tagging", "smart-buildings"]
 classifiers = [
@@ -12,7 +12,6 @@ classifiers = [
     "Intended Audience :: Developers",
     "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
     "Topic :: Software Development :: Libraries",
 ]
@@ -52,7 +51,7 @@ packages = ["haystack_sdk"]
 
 [tool.ruff]
 line-length = 120
-target-version = "py314"
+target-version = "py315"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "RUF"]
@@ -62,7 +61,7 @@ ignore = ["E501", "RUF001", "RUF002", "RUF003"]
 "tests/*" = ["B018"]
 
 [tool.mypy]
-python_version = "3.14"
+python_version = "3.15"
 strict = true
 warn_unreachable = true
 disallow_untyped_defs = true
